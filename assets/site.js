@@ -26,6 +26,14 @@ window.BIOSUITE_GA_ID = "";
     if (im.complete && im.naturalWidth) on(); else { im.addEventListener('load', on); im.addEventListener('error', on); }
   });
 
+  /* Gallery scroller arrows */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.gsb') : null;
+    if (!b) return;
+    var g = b.closest('.gsw').querySelector('.gs');
+    g.scrollBy({ left: Number(b.getAttribute('data-d')) * g.clientWidth * 0.8, behavior: 'smooth' });
+  });
+
   /* Mobile menu */
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   if (btn && menu) {
@@ -56,10 +64,12 @@ window.BIOSUITE_GA_ID = "";
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var isEA = location.pathname.indexOf('/early-access') === 0;
+      var isEA = true;
       track('generate_lead', { form: isEA ? 'early_access' : 'inquiry' });
       var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
       var name = v('name'), email = v('email'), phone = v('phone'), zip = v('zip'), interest = v('interest'), timeline = v('timeline'), budget = v('budget'), message = v('message');
+      var mdl = document.querySelector('input[name="ea"]:checked');
+      if (!interest && mdl) interest = ({ 'e-mini': 'Biosuite Mini', 'e-mod': 'Biosuite Modular', 'e-max': 'Biosuite Max' })[mdl.id] || '';
       var subject = (isEA ? 'Biosuite Early Access — ' : 'Biosuite Inquiry — ') + name;
       var body = 'Biosuite inquiry via biosuiteusa.com\n\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + (phone || 'Not provided') + '\nZIP: ' + (zip || 'Not provided') + '\nInterest: ' + interest + '\nTimeline: ' + (timeline || 'Not provided') + '\nConfiguration: ' + (budget || 'Not provided') + '\n\n---\n' + (message || '(No message)');
       var submit = form.querySelector('button[type="submit"]');
@@ -67,7 +77,7 @@ window.BIOSUITE_GA_ID = "";
       var done = function (ok) {
         form.style.display = 'none';
         box.innerHTML = ok
-          ? (isEA ? 'Thank you. You’re on the early-access list. I’ll be in touch within two business days. — Ryder' : 'Thank you. I’ll reply within two business days. — Ryder')
+          ? (isEA ? 'Thank you. You’re on the early-access list. I’ll reach out as design slots open. — Ryder' : 'Thank you. I’ll be in touch. — Ryder')
           : 'Your mail app should have opened. If not, write directly to <a href="mailto:ryder@biosuiteusa.com">ryder@biosuiteusa.com</a>.';
         box.hidden = false;
         box.focus();
