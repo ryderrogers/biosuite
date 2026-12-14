@@ -4,7 +4,7 @@
    Google Analytics stays OFF until a Measurement ID (G-XXXXXXXXXX) is pasted below.
    BEFORE turning it on, update /privacy/ (the "Analytics and cookies" section),
    because GA sets cookies and the policy currently says the site sets none. */
-window.BIOSUITE_GA_ID = "";
+window.BIOSUITE_GA_ID = "G-ZJ22YM6MP4";
 (function () {
   var id = window.BIOSUITE_GA_ID;
   window.dataLayer = window.dataLayer || [];
